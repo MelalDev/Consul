@@ -1,0 +1,52 @@
+# ----------------------------------------
+# Build output
+# ----------------------------------------
+bin/
+obj/
+out/
+[Bb]uild/
+[Ll]ogs/
+
+# ----------------------------------------
+# User-specific files
+# ----------------------------------------
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# VS Code settings
+.vscode/
+
+# Rider / JetBrains
+.idea/
+
+# ----------------------------------------
+# Git files
+# ----------------------------------------
+.git
+.gitignore
+.gitattributes
+
+# ----------------------------------------
+# OS generated files
+# ----------------------------------------
+[Dd]esktop.ini
+[Tt]humbs.db
+ehthumbs.db
+*.swp
+*.DS_Store
+
+# ----------------------------------------
+# Docker / compose files (optional)
+# ----------------------------------------
+docker-compose*.yml
+*.dockerfile
+
+# ----------------------------------------
+# Secrets and environment files
+# ----------------------------------------
+*.env
+secrets.json
+appsettings.Development.json

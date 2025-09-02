@@ -1,0 +1,33 @@
+services:
+  consul:
+    image: hashicorp/consul:1.21
+    container_name: consul
+    ports:
+      - "8500:8500"   # Web UI / API
+      - "8600:8600/udp"
+    command: "agent -server -bootstrap -ui -client=0.0.0.0"
+
+  product-service:
+    build: ./ProductService
+    environment:
+      - ASPNETCORE_URLS=http://+:5001
+      - ServiceDiscovery__ConsulEndpoint=http://consul:8500
+      - ServiceDiscovery__MyUrl=http://product-service:5001
+      - ServiceDiscovery__ServiceName=ProductService
+    ports:
+      - "5001:5001"
+    depends_on:
+      - consul
+
+  order-service:
+    build: ./OrderService
+    environment:
+      - ASPNETCORE_URLS=http://+:5002
+      - ServiceDiscovery__ConsulEndpoint=http://consul:8500
+      - ServiceDiscovery__MyUrl=http://order-service:5002
+      - ServiceDiscovery__ServiceName=OrderService
+    ports:
+      - "5002:5002"
+    depends_on:
+      - consul
+      - product-service
