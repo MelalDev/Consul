@@ -27,7 +27,7 @@ jobs:
         with:
           context: ./ProductService
           push: true
-          tags: deestefano/product-service:${{ github.sha }}
+          tags: deestefano/consul-product-service:${{ github.sha }}
 
 
 

@@ -27,4 +27,4 @@ jobs:
         with:
           context: ./OrderService
           push: true
-          tags: deestefano/order-service:${{ github.sha }}
+          tags: deestefano/consul-order-service:${{ github.sha }}
